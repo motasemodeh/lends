@@ -191,6 +191,12 @@ app.get('/robots.txt', robotsTxtRoute);
 // Handle different sitemap-* resources. E.g. /sitemap-index.xml
 app.get('/sitemap-:resource', sitemapResourceRoute);
 
+// Google domain verification for lends.market (Google Play Console / Search Console).
+// Google requires this file to stay at the site root permanently, even after verification.
+app.get('/googled014d18587483e89.html', (req, res) => {
+  res.type('html').sendFile(path.join(__dirname, 'resources', 'googled014d18587483e89.html'));
+});
+
 // Generate web app manifest
 // When developing with "yarn run dev",
 // you can reach the manifest from http://localhost:3500/site.webmanifest
