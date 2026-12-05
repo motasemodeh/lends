@@ -357,11 +357,16 @@ const server = app.listen(PORT, () => {
   }
 });
 
+// Mobile app push notifications (booking updates and messages).
+// Off unless SHARETRIBE_INTEGRATION_CLIENT_ID and SHARETRIBE_INTEGRATION_CLIENT_SECRET are set.
+const pushWorker = require('./pushWorker').start();
+
 // Graceful shutdown:
 // https://expressjs.com/en/advanced/healthcheck-graceful-shutdown.html
 ['SIGINT', 'SIGTERM'].forEach(signal => {
   process.on(signal, () => {
     console.log('Shutting down...');
+    if (pushWorker) pushWorker.stop();
     server.close(() => {
       console.log('Server shut down.');
     });
